@@ -85,9 +85,17 @@ COUNT(CASE WHEN Conversion='Yes' THEN 1 END),
 ) AS CAC
 FROM "multi_touch_attribution_data_week3 (1)";
 
-SELECT
+SELECTSS
 ROUND(
 SUM(Revenue) * 1.0 / SUM(Spend),
 2
 ) AS ROAS
+FROM "multi_touch_attribution_data_week3 (1)";
+
+SELECT
+SUM(Spend) AS Total_Spend,
+ROUND(SUM(Spend) * 1.0 / SUM(Clicks), 2) AS CPC,
+ROUND(SUM(Spend) * 1.0 /
+COUNT(CASE WHEN Conversion='Yes' THEN 1 END), 2) AS CAC,
+ROUND(SUM(Revenue) * 1.0 / SUM(Spend), 2) AS ROAS
 FROM "multi_touch_attribution_data_week3 (1)";
