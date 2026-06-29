@@ -71,4 +71,10 @@ LIMIT 1;
 Week3 KPI Calculations
 
 SELECT SUM(Spend) AS Total_Spend
-FROM "multi_touch_attribution_data_week3 (1)";s
+FROM "multi_touch_attribution_data_week3 (1)";
+
+-- Cost Per Click (CPC)
+
+SELECT
+ROUND(SUM(Spend) * 1.0 / SUM(Clicks), 2) AS CPC
+FROM "multi_touch_attribution_data_week3 (1)";
